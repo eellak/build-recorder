@@ -35,9 +35,24 @@ AC_PATH_PROG(TIME, time)
 AM_CONDITIONAL([HAVE_TIME], [test -n "$TIME"])
 AC_CHECK_PROG(AWK, awk, [awk])
 AM_CONDITIONAL([HAVE_AWK], [test -n "$AWK"])
+AC_CHECK_PROG(SED, sed, [sed])
+AM_CONDITIONAL([HAVE_SED], [test -n "$SED"])
 AC_CHECK_PROG(XXD, xxd, [xxd])
 AM_CONDITIONAL([HAVE_XXD], [test -n "$XXD"])
 
+dnl Not all xxd implementations are good for us, not always one is installed;
+dnl one that comes with vim is currently expected (has "-n" option) or certain
+dnl workarounds are needed. For more details please see
+dnl  https://github.com/eellak/build-recorder/issues/214
+dnl  https://github.com/eellak/build-recorder/pull/215/files
+HAVE_XXD_N=no
+AS_IF([test -n "$XXD"], [
+    AC_MSG_CHECKING([whether $XXD is functional for our needs out of the box])
+    AS_IF([echo "test" | $XXD -i -n schema 2>/dev/null >/dev/null], [HAVE_XXD_N=yes])
+    AC_MSG_RESULT([$HAVE_XXD_N])
+])
+AM_CONDITIONAL([HAVE_XXD_N], [test x"$HAVE_XXD_N" = xyes])
+AS_IF([test x"$HAVE_XXD_N" != xyes], [AC_MSG_NOTICE([A functional XXD was not found; one is needed to (re-)generate src/schema.c (a copy is available in release tarballs)])])
 
 dnl Checks for libraries
 AC_CHECK_LIB(crypto, EVP_sha1,, AC_MSG_ERROR([cannot find libcrypto]))
