@@ -41,6 +41,8 @@ to need:
   is newer than 2022-06-20 with patch
   https://github.com/vim/vim/commit/83e11800cc3775de3135ac7d823137c8c1e87fa1
   as served in e.g. Debian 13)
+    * NOTE: Workarounds are provided for an older version of ViM `xxd`;
+      they may be or not be applicable to other implementations
 
 On the project's top-level directory, run:
 ```
