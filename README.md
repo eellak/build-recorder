@@ -31,11 +31,16 @@ To build it you are going to need the following tools:
 
 As well as the following libraries:
 * libcrypto
+
 ### Build from github repository
 In order to build from the github repository directly, you are also going
-to need
+to need:
 * autoconf
 * automake
+* `xxd` tool with `-n` option support (e.g. one that comes with `vim` and
+  is newer than 2022-06-20 with patch
+  https://github.com/vim/vim/commit/83e11800cc3775de3135ac7d823137c8c1e87fa1
+  as served in e.g. Debian 13)
 
 On the project's top-level directory, run:
 ```
