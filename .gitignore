@@ -57,11 +57,13 @@ autom4te.cache
 /config.status
 /config.sub
 /configure
+/configure~
 /configure.scan
 /depcomp
 /install-sh
 /missing
 /stamp-h1
+/src/stamp-h1
 
 # automake
 Makefile.in
@@ -91,6 +93,7 @@ Makefile
 
 # Generated Config Header
 config.h
+/src/config.h.in
 
 # Generated Scripts
 build-aux/compile
